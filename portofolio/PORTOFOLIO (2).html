@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Satriya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    /* Navbar */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(15,23,42,0.7);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h1{
+      font-size:24px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* Hero */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8%;
+      gap:50px;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h2{
+      font-size:18px;
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#cbd5e1;
+      line-height:1.8;
+      max-width:600px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#38bdf8;
+      border-radius:12px;
+      color:#0f172a;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(56,189,248,0.3);
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:350px;
+      border-radius:30px;
+      border:4px solid rgba(255,255,255,0.1);
+      box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    /* About */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      font-size:40px;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    .about p{
+      max-width:800px;
+      line-height:1.9;
+      color:#cbd5e1;
+    }
+
+    /* Skills */
+
+    .skills-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .skill-box{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      transition:0.3s;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-8px);
+      background:#334155;
+    }
+
+    .skill-box h3{
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    .skill-box p{
+      color:#cbd5e1;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    /* Portfolio */
+
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .portfolio-item{
+      background:#1e293b;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .portfolio-item:hover{
+      transform:translateY(-8px);
+    }
+
+    .portfolio-item img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .portfolio-content{
+      padding:20px;
+    }
+
+    .portfolio-content h3{
+      margin-bottom:10px;
+    }
+
+    .portfolio-content p{
+      color:#cbd5e1;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    /* Contact */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact p{
+      color:#cbd5e1;
+      margin:20px 0;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+      .hero-image img{
+        width:280px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<script>
+
+function showDetail(image, title, desc){
+
+  document.getElementById("projectDetail").style.display = "block";
+
+  document.getElementById("detailImage").src = image;
+
+  document.getElementById("detailTitle").innerText = title;
+
+  document.getElementById("detailDesc").innerText = desc;
+
+}
+
+</script>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav>
+    <h1>Portfolio.</h1>
+
+    <ul>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#skills">Skill</a></li>
+      <li><a href="#portfolio">Project</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <h2>Hai, saya</h2>
+      <h1>Satriya<br>Architect Designer</h1>
+
+      <p>
+        Saya seorang desainer arsitektur yang fokus pada visual modern,
+        desain rumah, rendering, AutoCAD, dan Autodesk Revit.
+      </p>
+
+      <a href="#portfolio" class="btn">Lihat Portfolio</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="file:///C:/Users/Satriya/OneDrive/Desktop/portofolio/WhatsApp%20Image%202026-05-23%20at%2011.17.03%20AM.jpeg" alt="profile">
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section class="about" id="about">
+
+    <h2 class="title">Tentang Saya</h2>
+
+    <p>
+      Saya memiliki minat besar dalam dunia arsitektur dan visualisasi 3D.
+      Fokus utama saya adalah membuat desain yang modern, realistis,
+      dan memiliki detail yang kuat baik pada fasad maupun interior.
+    </p>
+
+  </section>
+
+  <!-- Skills -->
+
+  <section id="skills">
+
+    <h2 class="title">Skill</h2>
+
+    <div class="skills-container">
+
+      <div class="skill-box">
+        <h3>AutoCAD</h3>
+        <p>Membuat gambar kerja arsitektur 2D dengan detail profesional.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Autodesk Revit</h3>
+        <p>Modeling BIM, denah, potongan, dan visualisasi bangunan.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>3D Rendering</h3>
+        <p>Visual realistis eksterior dan interior modern.</p>
+      </div>
+
+      
+    </div>
+
+  </section>
+
+  <!-- Portfolio -->
+
+  <section id="portfolio">
+
+    <style>
+
+.portfolio-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit, minmax(800px, 1fr));
+
+  gap:25px;
+
+  padding:25px;
+}
+
+.portfolio-item{
+  background:#1e293b;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.portfolio-item img{
+  width:100%;
+
+  height:800px;
+
+  object-fit:cover;
+}
+
+.portfolio-content{
+  padding:20px;
+}
+
+</style>
+
+    <h2 class="title">Project</h2>
+        <div class="portfolio-grid">
+
+        
+
+      <div class="portfolio-item">
+        <img src="file:///C:/Users/Satriya/OneDrive/Desktop/portofolio/no_logo_clean.png" alt="">
+             <pdisplay:grid;
+
+  grid-template-columns:repeat(3, 350px);
+
+  gap:25px;>  
+
+
+        <div class="portfolio-content">
+          <h3>Modern House</h3>
+          <p>Desain rumah modern minimalis dengan pencahayaan natural.</p>
+        </div>
+      </div>
+
+    </div>
+
+    
+
+  </section>
+
+  <!-- Contact -->
+
+  <section class="contact" id="contact">
+
+    <h2 class="title">Kontak</h2>
+
+    <p>Email : satriya@email.com</p>
+    <p>Instagram : @welx.design</p>
+
+    <a href="#" class="btn">Hubungi Saya</a>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+    © 2026 Satriya Portfolio
+  </footer>
+
+</body>
+</html>
